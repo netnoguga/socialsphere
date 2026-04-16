@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialSphere - Facebook Vibe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <nav id="main-nav" class="navbar hidden">
+        <div class="nav-left">
+            <div class="fb-logo" onclick="window.showView('home')">f</div>
+            <div class="search-bar"><span class="material-icons">search</span><input type="text" placeholder="Tìm kiếm trên SocialSphere"></div>
+        </div>
+        <div class="nav-middle">
+            <div class="nav-tab active" id="tab-home" onclick="window.showView('home')"><span class="material-icons">home</span></div>
+            <div class="nav-tab"><span class="material-icons">ondemand_video</span></div>
+            <div class="nav-tab"><span class="material-icons">storefront</span></div>
+            <div class="nav-tab" id="tab-profile" onclick="window.showView('profile')"><span class="material-icons">account_circle</span></div>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn-round"><span class="material-icons">apps</span></button>
+            <button class="icon-btn-round"><span class="material-icons">chat</span></button>
+            <button class="icon-btn-round"><span class="material-icons">notifications</span></button>
+            <div class="user-avatar-nav" onclick="window.showView('profile')">
+                <img src="https://via.placeholder.com/40" id="nav-avatar">
+            </div>
+            <button id="logout-btn" class="icon-btn-round" title="Đăng xuất"><span class="material-icons">logout</span></button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <section id="auth-view" class="auth-wrapper">
+            <div class="auth-content">
+                <div class="auth-left">
+                    <h1 class="logo-text">SocialSphere</h1>
+                    <p>SocialSphere giúp bạn kết nối và chia sẻ với mọi người trong cuộc sống của bạn.</p>
+                </div>
+                <div class="auth-right">
+                    <div class="card auth-card">
+                        <div id="reg-field" class="hidden">
+                            <input type="text" id="reg-name" placeholder="Họ và tên">
+                        </div>
+                        <input type="email" id="auth-email" placeholder="Email">
+                        <input type="password" id="auth-password" placeholder="Mật khẩu">
+                        <button class="btn-login" id="btn-auth-submit">Đăng nhập</button>
+                        <hr>
+                        <button class="btn-register" onclick="window.toggleAuthMode()">Tạo tài khoản mới</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main id="app-layout" class="app-grid hidden">
+            <aside class="sidebar-left">
+                <div class="menu-item" onclick="window.showView('profile')">
+                    <img src="https://via.placeholder.com/36" class="circle-img" id="side-avatar">
+                    <span id="side-name">...</span>
+                </div>
+                <div class="menu-item"><span class="material-icons color-blue">people</span><span>Bạn bè</span></div>
+                <div class="menu-item"><span class="material-icons color-green">groups</span><span>Nhóm</span></div>
+                <div class="menu-item"><span class="material-icons color-orange">history</span><span>Kỷ niệm</span></div>
+            </aside>
+
+            <section class="content-area">
+                <div id="home-view">
+                    <div class="card post-creator">
+                        <div class="post-top">
+                            <img src="https://via.placeholder.com/40" class="circle-img" id="post-input-avatar">
+                            <input type="text" id="post-text" placeholder="Bạn đang nghĩ gì thế?">
+                        </div>
+                        <hr>
+                        <div class="post-actions">
+                            <button><span class="material-icons color-red">videocam</span> Video trực tiếp</button>
+                            <button><span class="material-icons color-green">photo_library</span> Ảnh/video</button>
+                            <button id="btn-post"><span class="material-icons color-yellow">sentiment_satisfied_alt</span> Đăng bài</button>
+                        </div>
+                    </div>
+                    <div id="news-feed"></div>
+                </div>
+
+                <div id="profile-view" class="hidden">
+                    <div class="card profile-header">
+                        <div class="cover-photo"></div>
+                        <div class="profile-info-section">
+                            <div class="avatar-container">
+                                <img src="https://via.placeholder.com/150" class="profile-big-avatar" id="prof-avatar">
+                            </div>
+                            <h2 id="prof-name-display">...</h2>
+                            <p id="prof-bio">Chưa có tiểu sử</p>
+                            <div class="profile-btns">
+                                <button class="btn-gray" onclick="window.editProfile()">Chỉnh sửa tên & tiểu sử</button>
+                                <button class="btn-gray" onclick="window.updateAvatarLink()">Đổi ảnh bằng Link</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="user-posts-feed"></div>
+                </div>
+            </section>
+
+            <aside class="sidebar-right">
+                <div class="contact-header">
+                    <span>Người liên hệ</span>
+                    <span class="material-icons">more_horiz</span>
+                </div>
+                <div id="contact-list"></div>
+            </aside>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
